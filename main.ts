@@ -20,8 +20,10 @@
 //   Riyadh; Germany's record 2027 budget.
 //   More: Kenya's cult-leader verdict, Peru's helicopter crash and
 //   floods, Uganda's mRNA Ebola vaccine trial, South Sudan's voter
-//   registration closing, the Canary Islands migrant boat, and
-//   UNIFIL preparing to leave southern Lebanon.
+//   registration closing, the Canary Islands migrant boat, UNIFIL
+//   preparing to leave southern Lebanon, Spain heading into Sunday's
+//   snap election, and the UN's warning that hunger will deepen
+//   across the Middle East.
 
 import { copyFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";

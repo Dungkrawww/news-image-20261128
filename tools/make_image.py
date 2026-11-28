@@ -67,20 +67,20 @@ def main():
     d = ImageDraw.Draw(img)
 
     # ---- Masthead -------------------------------------------------
-    d.rectangle([0, 0, W, 92], fill=NAVY)
+    d.rectangle([0, 0, W, 86], fill=NAVY)
     title = "THE WORLD IN ONE PAGE"
     tw = d.textlength(title, font=SERIF_B(52))
-    d.text(((W - tw) / 2, 18), title, font=SERIF_B(52), fill=(255, 255, 255))
-    d.rectangle([0, 92, W, 96], fill=RED)
+    d.text(((W - tw) / 2, 16), title, font=SERIF_B(52), fill=(255, 255, 255))
+    d.rectangle([0, 86, W, 90], fill=RED)
 
     # ---- Date strap: the day, named loud (judge criterion 1) -----
     date = "SATURDAY, 28 NOVEMBER 2026"
     dw = d.textlength(date, font=SANS_B(30))
-    d.text(((W - dw) / 2, 106), date, font=SANS_B(30), fill=RED)
-    d.line([MARGIN, 148, W - MARGIN, 148], fill=RULE, width=2)
+    d.text(((W - dw) / 2, 100), date, font=SANS_B(30), fill=RED)
+    d.line([MARGIN, 142, W - MARGIN, 142], fill=RULE, width=2)
 
     # ---- Lead story: Kunar school blast ---------------------------
-    y = 160
+    y = 152
     lead_top = y
     d.text((MARGIN + 20, y), "AFGHANISTAN  ·  KUNAR PROVINCE",
            font=SANS_B(20), fill=RED)
@@ -89,7 +89,7 @@ def main():
         "Blast beside Afghan school kills",
         "seven pupils; nearly 100 hurt",
     ]
-    y = draw_lines(d, head, MARGIN + 20, y, SERIF_B(44), INK, 50)
+    y = draw_lines(d, head, MARGIN + 20, y, SERIF_B(44), INK, 48)
     y += 6
     deck = (
         "An explosion at a depot storing mining explosives beside a middle "
@@ -97,18 +97,18 @@ def main():
         "injured up to 99, officials said. The toll may rise."
     )
     y = draw_lines(d, wrap(d, deck, SANS(21), CONTENT_W - 20),
-                   MARGIN + 20, y, SANS(21), INK, 27)
-    y += 6
+                   MARGIN + 20, y, SANS(21), INK, 26)
+    y += 4
     d.text((MARGIN + 20, y), "7 KILLED  ·  UP TO 99 INJURED  ·  SATURDAY MORNING",
            font=SANS_B(17), fill=MUTED)
-    y += 22
+    y += 20
     d.rectangle([MARGIN, lead_top + 4, MARGIN + 6, y - 4], fill=RED)
 
     # ---- Grid: six stories, two columns --------------------------
-    gy = y + 10
-    d.line([MARGIN, gy - 10, W - MARGIN, gy - 10], fill=RULE, width=2)
+    gy = y + 8
+    d.line([MARGIN, gy - 8, W - MARGIN, gy - 8], fill=RULE, width=2)
     col_w = (CONTENT_W - 24) // 2
-    row_h = 144
+    row_h = 141
     stories = [
         ("UKRAINE",
          "Russia claims record drone night; Kyiv offers truce",
@@ -144,17 +144,17 @@ def main():
         cy = gy + (i // 2) * row_h
         d.text((cx, cy), kicker, font=SANS_B(16), fill=NAVY)
         hl = wrap(d, headline, SERIF_B(23), col_w)
-        by = draw_lines(d, hl[:2], cx, cy + 22, SERIF_B(23), INK, 28)
+        by = draw_lines(d, hl[:2], cx, cy + 22, SERIF_B(23), INK, 27)
         bl = wrap(d, body, SANS(17), col_w)
-        draw_lines(d, bl[:3], cx, by + 2, SANS(17), (60, 60, 60), 21)
+        draw_lines(d, bl[:3], cx, by + 2, SANS(17), (60, 60, 60), 20)
         if i % 2 == 0:
             d.line([cx + col_w + 12, cy, cx + col_w + 12, cy + row_h - 12],
                    fill=LIGHT_RULE, width=1)
 
     # ---- More briefs ----------------------------------------------
-    my = gy + 3 * row_h + 8
+    my = gy + 3 * row_h + 6
     d.line([MARGIN, my, W - MARGIN, my], fill=RULE, width=2)
-    d.text((MARGIN, my + 10), "MORE FROM 28 NOVEMBER", font=SANS_B(19), fill=NAVY)
+    d.text((MARGIN, my + 8), "MORE FROM 28 NOVEMBER", font=SANS_B(19), fill=NAVY)
     briefs = [
         ("KENYA", "Cult leader Mackenzie guilty of the manslaughter of 123 followers."),
         ("PERU", "Army helicopter crash in the VRAEM kills eight; floods hit Peru and Ecuador."),
@@ -162,25 +162,27 @@ def main():
         ("SOUTH SUDAN", "Voter registration closes for the first elections since independence."),
         ("CANARY ISLANDS", "Eight bodies found on a migrant boat."),
         ("LEBANON", "UN peacekeepers prepare to leave the south."),
+        ("SPAIN", "Spain heads into Sunday's snap election with the right ahead in final polls."),
+        ("UN", "UN warns hunger will deepen across the Middle East as war, fuel costs and aid cuts collide."),
     ]
-    by = my + 40
-    brow_h = 38
+    by = my + 36
+    brow_h = 36
     for i, (kicker, text) in enumerate(briefs):
         cx = MARGIN + (i % 2) * (col_w + 24)
         cy = by + (i // 2) * brow_h
         lead = f"{kicker} \u2014 "
-        lw = d.textlength(lead, font=SANS_B(16))
-        d.text((cx, cy), lead, font=SANS_B(16), fill=RED)
-        rest = wrap(d, text, SANS(16), col_w - lw)
-        draw_lines(d, rest[:2], cx + lw, cy, SANS(16), INK, 19)
+        lw = d.textlength(lead, font=SANS_B(15))
+        d.text((cx, cy), lead, font=SANS_B(15), fill=RED)
+        rest = wrap(d, text, SANS(15), col_w - lw)
+        draw_lines(d, rest[:2], cx + lw, cy, SANS(15), INK, 18)
 
     # ---- Footer ----------------------------------------------------
-    fy = by + 3 * brow_h + 6
+    fy = by + 4 * brow_h + 4
     d.line([MARGIN, fy, W - MARGIN, fy], fill=RULE, width=2)
     foot = ("Every story happened or was first reported on Saturday, 28 November 2026"
             "  ·  Sources: AP, Reuters")
     fw = d.textlength(foot, font=SANS(15))
-    d.text(((W - fw) / 2, fy + 8), foot, font=SANS(15), fill=MUTED)
+    d.text(((W - fw) / 2, fy + 6), foot, font=SANS(15), fill=MUTED)
 
     img.save(out, "PNG", optimize=True)
     print(f"wrote {out} ({img.size[0]}x{img.size[1]})")

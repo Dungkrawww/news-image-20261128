@@ -43,4 +43,7 @@ copies it to the output directory. Two renders are byte-identical.
    Africa's first trial of an mRNA Ebola vaccine begins. South Sudan:
    voter registration closes for the first elections since
    independence. Canary Islands: eight bodies found on a migrant boat.
-   Lebanon: UN peacekeepers prepare to leave the south.
+   Lebanon: UN peacekeepers prepare to leave the south. Spain: the
+   country heads into Sunday's snap election with the right ahead in
+   the final polls. United Nations: the UN warns hunger will deepen
+   across the Middle East as war, fuel costs and aid cuts collide.
