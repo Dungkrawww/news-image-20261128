@@ -37,13 +37,23 @@ copies it to the output directory. Two renders are byte-identical.
 7. **Germany — Berlin.** The Bundestag approved the 2027 budget by 317
    votes to 260, with €210.4bn in new borrowing — the second-highest
    since the Second World War.
-8. **More from 28 November.** Kenya: cult leader Paul Mackenzie guilty
-   of the manslaughter of 123 followers. Peru: an army helicopter crash
-   in the VRAEM kills eight; floods hit Peru and Ecuador. Uganda:
-   Africa's first trial of an mRNA Ebola vaccine begins. South Sudan:
-   voter registration closes for the first elections since
-   independence. Canary Islands: eight bodies found on a migrant boat.
-   Lebanon: UN peacekeepers prepare to leave the south. Spain: the
-   country heads into Sunday's snap election with the right ahead in
-   the final polls. United Nations: the UN warns hunger will deepen
-   across the Middle East as war, fuel costs and aid cuts collide.
+8. **Kenya.** Cult leader Mackenzie guilty over 123 deaths.
+9. **Peru.** Army helicopter crash kills eight; floods hit Peru.
+10. **Uganda.** Africa's first trial of an mRNA Ebola vaccine begins.
+11. **South Sudan.** Registration closes for first elections.
+12. **Canary Islands.** Eight bodies found on a migrant boat.
+13. **Lebanon.** PM says proposal could keep UN peacekeepers in south.
+14. **Spain.** Snap election Sunday; right ahead in final polls.
+15. **United Nations.** UN warns hunger will deepen across Middle East.
+16. **Greece.** 1,100+ migrants reach Crete and Gavdos; two dead.
+17. **Albania.** Clashes in Tirana; protesters demand Rama resign.
+18. **Falklands.** Tribunal rejects Argentina bid to halt oil drilling.
+19. **United States.** United Fidelity Bank seized; biggest US bank
+    failure since 2024.
+20. **Pentagon.** Hackers breach Air Force cloud platform.
+21. **Britain.** US military repelled drones at RAF Lakenheath.
+22. **Turkey.** Erdogan ratifies Makkah pact with Pakistan, Saudis.
+23. **Pakistan.** Leaders hail call with first Pakistani astronaut in
+    orbit.
+24. **Costa Rica.** Costa Rica bars UN rights expert on Palestine.
+25. **Brazil.** Lula to tap VP Alckmin as public security minister.

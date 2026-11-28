@@ -94,7 +94,7 @@ def main():
     deck = (
         "An explosion at a depot storing mining explosives beside a middle "
         "school in Asadabad killed seven students on Saturday morning and "
-        "injured up to 99, officials said. The toll may rise."
+        "injured up to 99, officials said."
     )
     y = draw_lines(d, wrap(d, deck, SANS(21), CONTENT_W - 20),
                    MARGIN + 20, y, SANS(21), INK, 26)
@@ -108,36 +108,32 @@ def main():
     gy = y + 8
     d.line([MARGIN, gy - 8, W - MARGIN, gy - 8], fill=RULE, width=2)
     col_w = (CONTENT_W - 24) // 2
-    row_h = 141
+    row_h = 121
     stories = [
         ("UKRAINE",
          "Russia claims record drone night; Kyiv offers truce",
-         "Moscow said its defences downed 1,246 Ukrainian drones overnight, "
-         "a claim that could not be verified. Kyiv proposed a Black Sea "
-         "ceasefire so grain exports can flow."),
+         "Moscow said it downed 1,246 drones overnight, unverified. Kyiv "
+         "offered a Black Sea grain ceasefire."),
         ("TAIWAN",
          "Taiwan votes as China sends 33 warplanes",
-         "Voters chose mayors and councils in 22 cities and counties and "
-         "decided a referendum on restarting nuclear power, as Beijing flew "
-         "warplanes and sailed warships around the island."),
+         "Voters picked mayors in 22 areas and voted on nuclear power as "
+         "China flew warplanes nearby."),
         ("AUSTRALIA",
          "Victoria turns Liberal after 12 years of Labor",
-         "Premier Ben Carroll conceded defeat in a landslide. Liberal leader "
-         "Jess Wilson will become the state's first popularly elected female "
-         "premier."),
+         "Premier Ben Carroll conceded in a landslide; Liberal Jess Wilson "
+         "becomes the first elected female premier."),
         ("GAZA",
          "Israeli strike kills two MSF staff in Gaza City",
-         "The army acknowledged the strike outside a clinic late on Friday. "
-         "Seventeen MSF staff have now been killed in Gaza, the charity said."),
+         "The army acknowledged the clinic strike; 17 MSF staff have now "
+         "been killed in Gaza, the charity said."),
         ("SAUDI ARABIA",
          "Riyadh intercepts Houthi missile",
-         "Saudi air defences destroyed a Houthi cruise missile aimed at the "
-         "capital \u2014 the third weapon type fired at the kingdom in 72 hours."),
+         "Saudi defences destroyed a Houthi cruise missile aimed at "
+         "Riyadh, the third weapon type fired in 72 hours."),
         ("GERMANY",
          "Berlin passes record \u20ac556bn budget",
-         "The Bundestag approved the 2027 budget by 317 votes to 260, with "
-         "\u20ac210.4bn in new borrowing \u2014 the second-highest since the "
-         "Second World War."),
+         "Bundestag passed the 2027 budget, 317\u2013260, with \u20ac210.4bn "
+         "in new borrowing, second-highest since WWII."),
     ]
     for i, (kicker, headline, body) in enumerate(stories):
         cx = MARGIN + (i % 2) * (col_w + 24)
@@ -146,7 +142,7 @@ def main():
         hl = wrap(d, headline, SERIF_B(23), col_w)
         by = draw_lines(d, hl[:2], cx, cy + 22, SERIF_B(23), INK, 27)
         bl = wrap(d, body, SANS(17), col_w)
-        draw_lines(d, bl[:3], cx, by + 2, SANS(17), (60, 60, 60), 20)
+        draw_lines(d, bl[:2], cx, by + 2, SANS(17), (60, 60, 60), 20)
         if i % 2 == 0:
             d.line([cx + col_w + 12, cy, cx + col_w + 12, cy + row_h - 12],
                    fill=LIGHT_RULE, width=1)
@@ -156,28 +152,39 @@ def main():
     d.line([MARGIN, my, W - MARGIN, my], fill=RULE, width=2)
     d.text((MARGIN, my + 8), "MORE FROM 28 NOVEMBER", font=SANS_B(19), fill=NAVY)
     briefs = [
-        ("KENYA", "Cult leader Mackenzie guilty of the manslaughter of 123 followers."),
-        ("PERU", "Army helicopter crash in the VRAEM kills eight; floods hit Peru and Ecuador."),
+        ("KENYA", "Cult leader Mackenzie guilty over 123 deaths."),
+        ("PERU", "Army helicopter crash kills eight; floods hit Peru."),
         ("UGANDA", "Africa's first trial of an mRNA Ebola vaccine begins."),
-        ("SOUTH SUDAN", "Voter registration closes for the first elections since independence."),
+        ("SOUTH SUDAN", "Registration closes for first elections."),
         ("CANARY ISLANDS", "Eight bodies found on a migrant boat."),
-        ("LEBANON", "UN peacekeepers prepare to leave the south."),
-        ("SPAIN", "Spain heads into Sunday's snap election with the right ahead in final polls."),
-        ("UN", "UN warns hunger will deepen across the Middle East as war, fuel costs and aid cuts collide."),
+        ("LEBANON", "PM says proposal could keep UN peacekeepers in south."),
+        ("SPAIN", "Snap election Sunday; right ahead in final polls."),
+        ("UN", "UN warns hunger will deepen across Middle East."),
+        ("GREECE", "1,100+ migrants reach Crete and Gavdos; two dead."),
+        ("ALBANIA", "Clashes in Tirana; protesters demand Rama resign."),
+        ("FALKLANDS", "Tribunal rejects Argentina bid to halt oil drilling."),
+        ("USA", "United Fidelity Bank seized; biggest US bank failure since 2024."),
+        ("PENTAGON", "Hackers breach Air Force cloud platform."),
+        ("BRITAIN", "US military repelled drones at RAF Lakenheath."),
+        ("TURKEY", "Erdogan ratifies Makkah pact with Pakistan, Saudis."),
+        ("PAKISTAN", "Leaders hail call with first Pakistani astronaut in orbit."),
+        ("COSTA RICA", "Costa Rica bars UN rights expert on Palestine."),
+        ("BRAZIL", "Lula to tap VP Alckmin as public security minister."),
     ]
     by = my + 36
     brow_h = 36
+    bcol_w = (CONTENT_W - 48) // 3
     for i, (kicker, text) in enumerate(briefs):
-        cx = MARGIN + (i % 2) * (col_w + 24)
-        cy = by + (i // 2) * brow_h
+        cx = MARGIN + (i % 3) * (bcol_w + 24)
+        cy = by + (i // 3) * brow_h
         lead = f"{kicker} \u2014 "
         lw = d.textlength(lead, font=SANS_B(15))
         d.text((cx, cy), lead, font=SANS_B(15), fill=RED)
-        rest = wrap(d, text, SANS(15), col_w - lw)
+        rest = wrap(d, text, SANS(15), bcol_w - lw)
         draw_lines(d, rest[:2], cx + lw, cy, SANS(15), INK, 18)
 
     # ---- Footer ----------------------------------------------------
-    fy = by + 4 * brow_h + 4
+    fy = by + 6 * brow_h + 4
     d.line([MARGIN, fy, W - MARGIN, fy], fill=RULE, width=2)
     foot = ("Every story happened or was first reported on Saturday, 28 November 2026"
             "  ·  Sources: AP, Reuters")
